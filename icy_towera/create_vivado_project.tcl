@@ -1,9 +1,9 @@
-# Skrypt tworzacy projekt Vivado dla gry Ping-Pong 2D (AUP-ZU3)
+# Skrypt tworzacy projekt Vivado dla gry Icy Tower - wersja Antigravity (AUP-ZU3)
 # Uruchomienie: w Vivado Tcl Console wpisz:
-#   cd <sciezka_do_folderu_lab6>/pong
+#   cd <sciezka>/icy_towera
 #   source create_vivado_project.tcl
 
-set proj_name "pong_lab6"
+set proj_name "icy_towera"
 set proj_dir  "./vivado_proj"
 set part_name "xczu3eg-sfvc784-2-e"
 
@@ -12,16 +12,16 @@ create_project $proj_name $proj_dir -part $part_name -force
 add_files -norecurse [list \
     "./src/PS2_Kbd.vhd" \
     "./src/OLED_Txt.vhd" \
-    "./src/pong_game.vhd" \
-    "./src/pong_oled.vhd" \
-    "./src/pong_top.vhd" \
+    "./src/icy_tower_game.vhd" \
+    "./src/icy_tower_oled.vhd" \
+    "./src/icy_tower_top.vhd" \
 ]
 
-add_files -fileset constrs_1 -norecurse "./constraints/pong.xdc"
-add_files -fileset sim_1     -norecurse "./sim/pong_tb.vhd"
+add_files -fileset constrs_1 -norecurse "./constraints/lab6.xdc"
+add_files -fileset sim_1     -norecurse "./sim/icy_tower_tb.vhd"
 
-set_property top pong_top [current_fileset]
-set_property top pong_tb  [get_filesets sim_1]
+set_property top icy_tower_top [current_fileset]
+set_property top icy_tower_tb  [get_filesets sim_1]
 
 update_compile_order -fileset sources_1
 update_compile_order -fileset sim_1

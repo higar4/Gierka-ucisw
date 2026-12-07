@@ -1,0 +1,8 @@
+vivado_proj/
+*.jou
+*.log
+*.pb
+*.str
+*.wdb
+.Xil/
+xsim.dir/

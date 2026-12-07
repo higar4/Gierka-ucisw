@@ -1,4 +1,5 @@
 ## Icy Tower - Lab 6 (AUP-ZU3 + ZU3-Expansion)
+set_property BITSTREAM.GENERAL.COMPRESS TRUE [current_design]
 
 ## Zegar 100 MHz (LVDS)
 set_property PACKAGE_PIN D7  [get_ports {CLK_100MHz_P}]

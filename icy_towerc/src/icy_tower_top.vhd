@@ -22,12 +22,14 @@ architecture Structural of icy_tower_top is
 
     signal clk_ibuf, clk : std_logic;
 
-    -- synchronizatory 2-FF
-    signal pb_s, ps2c_s, ps2d_s : std_logic_vector(1 downto 0) := "00";
+    -- synchronizatory 2-FF (PS/2 idle = '1', PB0 idle = '0')
+    signal pb_s   : std_logic_vector(1 downto 0) := "00";
+    signal ps2c_s : std_logic_vector(1 downto 0) := "11";
+    signal ps2d_s : std_logic_vector(1 downto 0) := "11";
     signal rst : std_logic;
 
     signal key_code : std_logic_vector(7 downto 0);
-    signal e0, f0, key_rdy : std_logic;
+    signal e0, f0, key_rdy, key_rdy_std : std_logic;
 
     signal state : state_t;
     signal px    : integer range 1 to 18;
@@ -65,10 +67,12 @@ begin
             Key_Rdy    => key_rdy
         );
 
+    key_rdy_std <= key_rdy and not e0;
+
     U_GAME : entity work.icy_tower_game
         port map (
             clk => clk, rst => rst,
-            key_code => key_code, f0 => f0, key_rdy => key_rdy,
+            key_code => key_code, f0 => f0, key_rdy => key_rdy_std,
             state => state, px => px, py => py, grid => grid,
             fl => fl, best => best, dif => dif
         );

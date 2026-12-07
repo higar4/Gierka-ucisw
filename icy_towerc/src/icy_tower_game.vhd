@@ -102,6 +102,7 @@ begin
         variable r   : integer range 0 to 15;
         variable nx  : integer range -10 to 30;
         variable nfl : bcd3_t;
+        variable jr  : integer range 0 to 4;
     begin
         if rising_edge(clk) then
             w := 5 - dif_r;
@@ -137,10 +138,11 @@ begin
                     end if;
 
                 when ST_PLAY =>
+                    jr := jump_rem;
                     if v_tick = '1' then
-                        if jump_rem > 0 then
+                        if jr > 0 then
                             -- wznoszenie (przez platformy)
-                            jump_rem <= jump_rem - 1;
+                            jr := jr - 1;
                             if y > 2 then
                                 y <= y - 1;
                             else
@@ -187,22 +189,25 @@ begin
                                 x <= x - 1;
                             elsif on_ground = '0' and bounced = '0' then
                                 x <= 2; bounce_r <= '1'; bounce_n <= 2;
-                                jump_rem <= jump_rem + 1; bounced <= '1';
+                                if jr < 4 then jr := jr + 1; end if;
+                                bounced <= '1';
                             end if;
                         elsif d_held = '1' and a_held = '0' then
                             if x < 18 then
                                 x <= x + 1;
                             elsif on_ground = '0' and bounced = '0' then
                                 x <= 17; bounce_r <= '0'; bounce_n <= 2;
-                                jump_rem <= jump_rem + 1; bounced <= '1';
+                                if jr < 4 then jr := jr + 1; end if;
+                                bounced <= '1';
                             end if;
                         end if;
                     end if;
 
-                    if space_p = '1' and on_ground = '1' and jump_rem = 0 then
-                        jump_rem <= 3;              -- skok
-                        bounced  <= '0';
+                    if space_p = '1' and on_ground = '1' and jr = 0 then
+                        jr := 3;                    -- skok
+                        bounced <= '0';
                     end if;
+                    jump_rem <= jr;
 
                 end case;
             end if;

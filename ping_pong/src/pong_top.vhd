@@ -83,7 +83,7 @@ begin
             O  => clk_buf
         );
 
-    CLK_BUF : BUFG
+    U_CLK_BUF : BUFG
         port map (
             I => clk_buf,
             O => clk

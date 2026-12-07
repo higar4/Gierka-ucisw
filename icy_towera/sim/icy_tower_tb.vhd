@@ -322,6 +322,11 @@ begin
             severity failure;
         assert count_row_ones(plat_flat, 5) = 2 report "Expected width=2 platform for DIF=3" severity failure;
 
+        -- Allow a second full 167-char OLED frame to complete after the mid-test reset
+        for i in 1 to 200 loop
+            wait until rising_edge(clk);
+        end loop;
+
         assert oled_frame_cnt >= 2
             report "Expected multiple verified 167-char OLED frames before final reset"
             severity failure;
